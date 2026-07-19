@@ -151,11 +151,6 @@
   .strategy-title { font-size: 13px; font-weight: 800; color: var(--text-accent); margin-bottom: 9px; display: flex; align-items: center; gap: 7px; }
   .section-note { font-size: 12px; color: var(--text-secondary); background: var(--surface-1); border: 1px dashed var(--border); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; line-height: 1.75; }
   .section-note b { color: var(--text-primary); }
-  .pron-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-  .pron-table th, .pron-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
-  .pron-table th { font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
-  .pron-table td.en { direction: ltr; text-align: left; font-weight: 700; color: var(--text-primary); white-space: nowrap; font-family: 'Cairo', sans-serif; }
-  .pron-table td.ar b { color: var(--text-accent); }
 
   /* Meta/WhatsApp policy callout — visually distinct amber tone */
   .meta-note {
@@ -250,8 +245,6 @@
     .high-grid, .ux-grid { grid-template-columns: 1fr; }
     .save-bar { flex-direction: column; align-items: stretch; text-align: center; }
     .save-bar > div { justify-content: center; }
-    .pron-table { font-size: 11.5px; }
-    .pron-table td.en { white-space: normal; }
     .issue-header { flex-wrap: wrap; }
     .badge { margin-right: auto; }
   }
@@ -603,27 +596,6 @@
     <div class="tp-item"><span class="tp-bullet" style="color: var(--text-accent);">›</span><span style="font-size: 12px; color: var(--text-primary);">الـ UI بـ <strong>Bootstrap 5</strong> — تحسينات الـ UX زي Color-coding والـ badges وإصلاح الجداول straightforward ومش محتاجة جهد كبير</span></div>
   </div>
 
-  <div class="tech-box">
-    <div class="tech-title"><i class="ti ti-microphone" aria-hidden="true"></i> النطق الصحيح للمصطلحات — راجعها قبل الميتينج</div>
-    <table class="pron-table">
-      <tr><th style="text-align:left; direction:ltr;">المصطلح</th><th>النطق بالعربي</th></tr>
-      <tr><td class="en">Angular</td><td class="ar"><b>أنْجيولَر</b> — الضغط على أول مقطع "آنج"</td></tr>
-      <tr><td class="en">lazy-loaded</td><td class="ar"><b>ليزي لودِد</b></td></tr>
-      <tr><td class="en">Bootstrap</td><td class="ar"><b>بوتْسْتراب</b> — مش "بوسطراب"</td></tr>
-      <tr><td class="en">Material Icons</td><td class="ar"><b>مَتيريَل أيكُنز</b></td></tr>
-      <tr><td class="en">SignalR</td><td class="ar"><b>سِجْنَل آر</b> — الـ R حرف لوحده "آر"، مش "سيجنالر" كلمة واحدة</td></tr>
-      <tr><td class="en">.NET Core</td><td class="ar"><b>دوت نِت كور</b></td></tr>
-      <tr><td class="en">ASP.NET Core Web API</td><td class="ar"><b>إيه إس بي دوت نِت كور — وِب — إيه بي آي</b></td></tr>
-      <tr><td class="en">Backend / Frontend</td><td class="ar"><b>باك إند / فرونت إند</b></td></tr>
-      <tr><td class="en">Real-time</td><td class="ar"><b>ريل تايم</b> — مش "ريال"</td></tr>
-      <tr><td class="en">endpoint</td><td class="ar"><b>إند بوينت</b></td></tr>
-      <tr><td class="en">Helvetica Neue</td><td class="ar"><b>هِلفيتيكا نويَه</b> — كلمة ألماني، مش "نيو"</td></tr>
-      <tr><td class="en">Roboto</td><td class="ar"><b>روبوتو</b> — الضغط على "بو": رو-<b>بو</b>-تو</td></tr>
-      <tr><td class="en">Cairo</td><td class="ar"><b>كايرو</b></td></tr>
-      <tr><td class="en">Xcally</td><td class="ar"><b>إكس كالي</b></td></tr>
-      <tr><td class="en">CSAT</td><td class="ar"><b>سي سات</b> (الشائع) — أو حرف حرف "سي إس إيه تي"</td></tr>
-    </table>
-  </div>
 </div>
 
 <hr class="divider">
