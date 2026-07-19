@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أجندة اجتماع: Notchnco WhatsApp Tool</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Neutral surfaces */
+    --surface-0: #F5F6FA;
+    --surface-1: #FFFFFF;
+    --border: #E3E6ED;
+    --border-accent: #C7D0F7;
+
+    /* Text */
+    --text-primary: #1B1E2B;
+    --text-secondary: #565C70;
+    --text-muted: #8A8FA0;
+
+    /* Brand / accent (indigo — decisive, not decorative) */
+    --text-accent: #3730A3;
+    --bg-accent: #EEF0FE;
+
+    /* Success */
+    --bg-success: #EAF6EC;
+    --border-success: #BEE0C3;
+    --text-success: #1F6D3A;
+
+    /* Meta/WhatsApp callout (distinct from severity colors) */
+    --bg-meta: #FFF7E8;
+    --border-meta: #F0DDAE;
+    --text-meta: #8A5A00;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #E9EBF2; }
+  body { font-family: 'Cairo', sans-serif; }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 16px 56px;
+  }
+
+  .agenda {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Cairo', sans-serif;
+    background: var(--surface-0);
+    border-radius: 20px;
+    padding: 22px;
+  }
+
+  /* ---------- Header ---------- */
+  .header {
+    background: linear-gradient(135deg, #24265A 0%, #3730A3 100%);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 15% 120%, rgba(255,255,255,0.10), transparent 55%);
+    pointer-events: none;
+  }
+  .header-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #C7CBFA; text-transform: uppercase; margin-bottom: 6px; }
+  .header-title { font-size: 21px; font-weight: 800; margin-bottom: 4px; }
+  .header-sub { font-size: 13px; color: #D6D9FA; }
+  .meta-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .meta-chip {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 7px;
+    padding: 5px 11px;
+    font-size: 12px;
+    color: #EEF0FE;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .meta-chip i { font-size: 14px; }
+
+  /* ---------- Stats ---------- */
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+  .stat-card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 8px; text-align: center; }
+  .stat-num { font-size: 27px; font-weight: 800; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--text-secondary); margin-top: 6px; }
+
+  /* ---------- Opening ---------- */
+  .opening-box {
+    background: var(--bg-accent);
+    border: 1px solid var(--border-accent);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 22px;
+  }
+  .opening-label { font-size: 10px; font-weight: 700; color: var(--text-accent); letter-spacing: 0.8px; margin-bottom: 8px; text-transform: uppercase; }
+  .opening-text { font-size: 13.5px; color: var(--text-primary); line-height: 1.9; }
+
+  /* ---------- Sections ---------- */
+  .section { margin-bottom: 22px; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .section-icon { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+  .section-title { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+  .section-time { font-size: 11px; font-weight: 600; color: var(--text-muted); background: var(--surface-1); border: 1px solid var(--border); border-radius: 5px; padding: 3px 8px; margin-right: auto; margin-left: 0; }
+
+  /* ---------- Issue cards ---------- */
+  .issue-card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+  .issue-card.critical { border-right: 4px solid #E24B4A; }
+  .issue-card.high { border-right: 4px solid #EF9F27; }
+  .issue-card.medium { border-right: 4px solid #378ADD; }
+  .issue-card.low { border-right: 4px solid #888780; }
+  .issue-card.solved { border-right: 4px solid #639922; }
+  .issue-card.partial { border-right: 4px solid #EF9F27; }
+  .issue-card.pending { border-right: 4px solid #7F77DD; }
+  .issue-header { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 4px; }
+  .issue-num { font-size: 11px; font-weight: 700; color: var(--text-muted); min-width: 20px; padding-top: 2px; }
+  .issue-title { font-size: 13.5px; font-weight: 700; color: var(--text-primary); flex: 1; line-height: 1.5; }
+  .badge { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 5px; white-space: nowrap; flex-shrink: 0; }
+  .badge.critical { background: #FCEBEB; color: #A32D2D; }
+  .badge.high { background: #FAEEDA; color: #854F0B; }
+  .badge.medium { background: #E6F1FB; color: #185FA5; }
+  .badge.low { background: #F1EFE8; color: #5F5E5A; }
+  .badge.solved { background: #EAF3DE; color: #3B6D11; }
+  .badge.partial { background: #FAEEDA; color: #854F0B; }
+  .badge.pending { background: #EEEDFE; color: #3C3489; }
+  .badge.open { background: #FCEBEB; color: #A32D2D; }
+
+  .talking-points { margin-top: 10px; padding-right: 4px; }
+  .tp-label { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .tp-item { font-size: 12.5px; color: var(--text-secondary); line-height: 1.75; display: flex; gap: 7px; margin-bottom: 4px; }
+  .tp-bullet { color: var(--text-muted); flex-shrink: 0; margin-top: 2px; }
+
+  .impact-box { background: var(--surface-0); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; margin-top: 10px; font-size: 12px; color: var(--text-secondary); display: flex; gap: 6px; align-items: flex-start; }
+  .impact-label { font-weight: 700; color: var(--text-primary); white-space: nowrap; }
+
+  /* ---------- Coaching additions ---------- */
+  .why-line { background: #FBF3F3; border: 1px dashed #E8B9B9; border-radius: 8px; padding: 8px 12px; margin-top: 10px; font-size: 12px; color: #7A3030; line-height: 1.75; }
+  .why-line b { color: #A32D2D; }
+  .say-box { background: var(--bg-accent); border: 1px solid var(--border-accent); border-radius: 8px; padding: 9px 12px; margin-top: 8px; font-size: 12px; color: #2C2A6B; line-height: 1.8; }
+  .say-box b { color: var(--text-accent); }
+  .strategy-box { background: var(--surface-1); border: 1px solid var(--border-accent); border-right: 4px solid var(--text-accent); border-radius: 14px; padding: 16px 18px; margin-bottom: 22px; }
+  .strategy-title { font-size: 13px; font-weight: 800; color: var(--text-accent); margin-bottom: 9px; display: flex; align-items: center; gap: 7px; }
+  .section-note { font-size: 12px; color: var(--text-secondary); background: var(--surface-1); border: 1px dashed var(--border); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; line-height: 1.75; }
+  .section-note b { color: var(--text-primary); }
+  .pron-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .pron-table th, .pron-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+  .pron-table th { font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .pron-table td.en { direction: ltr; text-align: left; font-weight: 700; color: var(--text-primary); white-space: nowrap; font-family: 'Cairo', sans-serif; }
+  .pron-table td.ar b { color: var(--text-accent); }
+
+  /* Meta/WhatsApp policy callout — visually distinct amber tone */
+  .meta-note {
+    background: var(--bg-meta);
+    border: 1px solid var(--border-meta);
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #6B4A00;
+    display: flex; gap: 7px; align-items: flex-start;
+  }
+  .meta-note i { color: var(--text-meta); font-size: 14px; margin-top: 1px; flex-shrink: 0; }
+  .meta-note b { color: var(--text-meta); }
+
+  /* ---------- High priority grid ---------- */
+  .high-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .high-item { background: var(--surface-1); border: 1px solid var(--border); border-right: 3px solid #EF9F27; border-radius: 10px; padding: 11px 13px; }
+  .high-item-num { font-size: 10px; color: var(--text-muted); font-weight: 700; }
+  .high-item-title { font-size: 12.5px; font-weight: 700; color: var(--text-primary); margin: 3px 0 4px; }
+  .high-item-note { font-size: 11.5px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ---------- UX grid ---------- */
+  .ux-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .ux-item { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; }
+
+  /* ---------- Tech box ---------- */
+  .tech-box { background: var(--surface-1); border: 1px solid var(--border-accent); border-radius: 12px; padding: 16px; margin-bottom: 9px; }
+  .tech-title { font-size: 13.5px; font-weight: 700; color: var(--text-accent); margin-bottom: 10px; display: flex; align-items: center; gap: 7px; }
+
+  /* ---------- Meta policy section ---------- */
+  .meta-box { background: var(--surface-1); border: 1px solid var(--border-meta); border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; }
+  .meta-box-title { font-size: 13px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .meta-box-title .tag { font-size: 9.5px; font-weight: 700; color: var(--text-meta); background: var(--bg-meta); border: 1px solid var(--border-meta); border-radius: 4px; padding: 2px 7px; }
+  .meta-box-body { font-size: 12.5px; color: var(--text-secondary); line-height: 1.75; margin-top: 6px; }
+  .meta-box-body b { color: var(--text-primary); }
+  .meta-box-linked { font-size: 11px; color: var(--text-muted); margin-top: 8px; display: flex; align-items: center; gap: 5px; }
+
+  /* ---------- Action items ---------- */
+  .action-item { display: flex; gap: 11px; align-items: flex-start; padding: 11px 13px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 7px; }
+  .action-num { width: 23px; height: 23px; background: var(--bg-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: var(--text-accent); flex-shrink: 0; margin-top: 1px; }
+  .action-text { font-size: 12.5px; color: var(--text-primary); line-height: 1.65; }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0 0 22px; }
+
+  /* ---------- Save status bar ---------- */
+  .save-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 14px; margin-bottom: 18px; font-size: 12px;
+  }
+  .save-bar-status { color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+  .save-bar-status i { color: var(--text-accent); }
+  .save-bar-btn {
+    font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer;
+    background: var(--text-accent); color: #fff; border: none; border-radius: 7px; padding: 7px 16px;
+  }
+  .save-bar-btn:hover { filter: brightness(1.08); }
+
+  /* ---------- Verdict toggle (صح / غلط) ---------- */
+  .verdict-row { display: flex; align-items: center; gap: 7px; margin-bottom: 9px; }
+  .verdict-label { font-size: 10.5px; color: var(--text-muted); font-weight: 700; }
+  .verdict-btn {
+    font-family: 'Cairo', sans-serif; font-size: 11px; font-weight: 700; cursor: pointer;
+    padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface-0); color: var(--text-secondary); transition: all .12s ease;
+  }
+  .verdict-btn:hover { border-color: var(--border-accent); }
+  .verdict-btn.correct.active { background: #EAF3DE; border-color: #9FCB6E; color: #2F5C0F; }
+  .verdict-btn.wrong.active { background: #FCEBEB; border-color: #EE9C9C; color: #A32D2D; }
+
+  /* ---------- Note block ---------- */
+  .note-block { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--border); }
+  .note-input {
+    width: 100%; min-height: 50px; resize: vertical; font-family: 'Cairo', sans-serif;
+    font-size: 12px; line-height: 1.6; color: var(--text-primary); background: var(--surface-0);
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; direction: rtl; text-align: right;
+  }
+  .note-input::placeholder { color: var(--text-muted); }
+  .note-input:focus { outline: none; border-color: var(--border-accent); background: #fff; }
+
+  @media print {
+    .save-bar, .verdict-row, .note-block { display: none !important; }
+  }
+
+  @media (max-width: 560px) {
+    .high-grid, .ux-grid, .stats-row { grid-template-columns: 1fr 1fr; }
+  }
+  @media print {
+    body, html { background: #fff; }
+    .page { padding: 0; max-width: none; }
+    .agenda { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="agenda">
+
+<div class="header">
+  <div class="header-eyebrow">Nations of Sky · Contact Center</div>
+  <div class="header-title">أجندة اجتماع: Notchnco WhatsApp Tool</div>
+  <div class="header-sub">مراجعة شاملة للمشاكل والمتطلبات — 18 يوليو 2026</div>
+  <div class="meta-row">
+    <div class="meta-chip"><i class="ti ti-building" aria-hidden="true"></i> مقدم إلى: Notchnco Team</div>
+    <div class="meta-chip"><i class="ti ti-clock" aria-hidden="true"></i> المدة المتوقعة: ~45 دقيقة</div>
+    <div class="meta-chip"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> منصة: WhatsApp Business Platform</div>
+  </div>
+</div>
+
+<div class="save-bar">
+  <div class="save-bar-status"><i class="ti ti-device-floppy" aria-hidden="true"></i><span id="globalSaveState">بيتحمل الملاحظات المحفوظة...</span></div>
+  <div style="display:flex; gap:8px;">
+    <button type="button" class="save-bar-btn" id="manualSaveBtn">حفظ الآن</button>
+    <button type="button" class="save-bar-btn" id="exportBtn" style="background: var(--text-success);">تحميل الملاحظات</button>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-num" style="color: var(--text-primary);">25</div>
+    <div class="stat-label">إجمالي البنود المتتبعة</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" style="color: #A32D2D;">7</div>
+    <div class="stat-label">بنود Critical</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" style="color: #854F0B;">11</div>
+    <div class="stat-label">بنود High Priority</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" style="color: #3B6D11;">1</div>
+    <div class="stat-label">تم الحل فقط</div>
+  </div>
+</div>
+
+<div class="opening-box">
+  <div class="opening-label">الكلام الافتتاحي (اتكلم بيه وانت واقف)</div>
+  <div class="opening-text">
+    "عملنا testing شامل للتول وجمعنا كل الملاحظات في ريبورت موحد. الريبورت بيغطي 25 بند: 4 بنود سبق إبلاغكم بيها، والباقي ظهر من التستينج الأخير، بما فيها حاجات مهمة في إدارة كلمة المرور. هقسّم الكلام حسب الأولوية — هبدأ بالـ Critical اللي بنطلب حلها فوراً، وبعدين الـ High Priority، وأوصّل بقائمة واضحة من المطلوبات. وهبقى عايز نوضّح كمان حاجات مرتبطة بسياسات WhatsApp Business Platform نفسها، عشان الـ Timeline يبقى واقعي."
+  </div>
+</div>
+
+
+<div class="strategy-box">
+  <div class="strategy-title"><i class="ti ti-chess-knight" aria-hidden="true"></i> خطة الافتتاح — أول 30 ثانية بتحدد نبرة الميتينج كله</div>
+  <div class="tp-item"><span class="tp-bullet">1.</span><span>قول بدري وبهدوء: <b>"بند واحد بس هو اللي اتحل"</b> من غير هجوم — الجملة دي بتحط عبء الإثبات عليهم من أول دقيقة.</span></div>
+  <div class="tp-item"><span class="tp-bullet">2.</span><span>اقفل مخرج ميتا من البداية: <b>"في نقط مرتبطة بسياسات WhatsApp نفسها مش بالتول — هفصل بينهم عشان التايملاين يبقى واقعي"</b> — كده مش هيعرفوا يرموا كل حاجة على ميتا.</span></div>
+  <div class="tp-item"><span class="tp-bullet">3.</span><span><b>متبدأش بالـ UX ولا الألوان</b> — لو بدأت بيهم، الميتينج كله هيتصنّف "ملاحظات تجميلية".</span></div>
+  <div class="tp-item"><span class="tp-bullet">4.</span><span><b>خبّي ديمو السيرش</b> — قدّم المشكلة بالكلام الأول، ولو حد قال "هنراجعها" ساعتها اقلب الشاشة وورّيهم لايف. الديمو كرد فعل أقوى منه كافتتاحية.</span></div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background: var(--surface-1); border: 1px solid var(--border);">
+      <i class="ti ti-history" style="font-size: 16px; color: var(--text-secondary);" aria-hidden="true"></i>
+    </div>
+    <div class="section-title">البنود السابقة — أين وصلنا؟</div>
+    <div class="section-time">5 دقائق</div>
+  </div>
+
+  <div class="trackable issue-card solved">
+    <div class="issue-header">
+      <div class="issue-num">1</div>
+      <div class="issue-title">إشعارات المحادثات الجديدة لا تصل للأجنت</div>
+      <span class="badge solved">تم الحل</span>
+    </div>
+    <div class="tp-item"><span class="tp-bullet">—</span><span>الحل: الأجنت لازم يفضل على صفحة "Assigned to Me" لاستقبال الصوت</span></div>
+  </div>
+
+  <div class="trackable issue-card partial">
+    <div class="issue-header">
+      <div class="issue-num">2</div>
+      <div class="issue-title">الأدفايزر يبدأ محادثة مع أي عميل من التول</div>
+      <span class="badge partial">محلول جزئياً</span>
+    </div>
+    <div class="tp-item"><span class="tp-bullet">—</span><span>هيتوفر في صفحة Conversations — متابعة: هيتوفر إمتى بالضبط؟</span></div>
+    <div class="meta-note"><i class="ti ti-brand-whatsapp"></i><span><b>تحفظ ميتا:</b> ده مقيد أصلاً بنافذة الـ 24 ساعة وبشرط الـ Opt-in — التفاصيل في قسم "قيود WhatsApp Business Platform" تحت</span></div>
+  </div>
+
+  <div class="trackable issue-card">
+    <div class="issue-header">
+      <div class="issue-num">3</div>
+      <div class="issue-title">بيانات العميل مش ظاهرة للأدفايزر قبل المحادثة</div>
+      <span class="badge open">لم يُحل</span>
+    </div>
+    <div class="tp-item"><span class="tp-bullet">—</span><span>قيل إنها موجودة في صفحة "User Submitted Data" — لكن المشكلة إن الأدفايزر محتاج يشوفها تلقائياً قبل الشات مش يدور عليها</span></div>
+  </div>
+
+  <div class="trackable issue-card pending">
+    <div class="issue-header">
+      <div class="issue-num">4</div>
+      <div class="issue-title">Drop-down للوحدات لو العميل عنده أكثر من وحدة</div>
+      <span class="badge pending">معلق (API)</span>
+    </div>
+    <div class="tp-item"><span class="tp-bullet">—</span><span>معلق على تفاصيل الـ API وإنتيجريشن Xcally — هنعود ليها في المطلوبات</span></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background: #FCEBEB; border: 1px solid #F7C1C1;">
+      <i class="ti ti-alert-triangle" style="font-size: 16px; color: #A32D2D;" aria-hidden="true"></i>
+    </div>
+    <div class="section-title" style="color: #A32D2D;">Critical Issues — الأولوية القصوى</div>
+    <div class="section-time">15 دقيقة</div>
+  </div>
+
+  <div class="section-note"><b>الترتيب هنا = ترتيب الكلام المقترح:</b> أمان ← بيانات ← مونيتورينج ← قياس. بتبدأ بالأقوى حجة (الأمان اللي محدش يجادل فيه) وبتقفل بالـ CSAT اللي بيسلّم لقسم ميتا.</div>
+
+  <div class="trackable issue-card critical">
+    <div class="issue-header">
+      <div class="issue-num">1</div>
+      <div class="issue-title">Forgot Password بيبعت الباسورد الجديد كامل في الإيميل بدل رابط Reset</div>
+      <span class="badge critical">Critical</span>
+    </div>
+    <div class="talking-points">
+      <div class="tp-label">نقاط المناقشة</div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>عملية Forgot Password بتعمل reset تلقائي وتبعت الباسورد الجديد كامل (plaintext) في إيميل المستخدم من غير أي خطوة تحقق تانية</span></div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>إرسال الباسورد الفعلي عبر الإيميل ده مخالف لأبسط ممارسات الأمان — أي حد يوصل لصندوق إيميل المستخدم (حتى مؤقتاً) بياخد الباسورد الحقيقي على طول</span></div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>المفروض السيستم يبعت رابط Reset مؤقت الصلاحية يخلي المستخدم يختار باسورد جديد بنفسه، مش يستقبل باسورد جاهز</span></div>
+    </div>
+    <div class="impact-box"><span class="impact-label">المطلوب فوراً:</span><span>تغيير آلية Forgot Password بالكامل لـ Reset Link مؤقت الصلاحية بدل إرسال الباسورد نفسه في الإيميل</span></div>
+    <div class="why-line"><b>ليه Critical؟</b> ثغرة أمان صريحة — أي حد يوصل لإيميل المستخدم بياخد الباسورد الحقيقي جاهز. الضرر محتمل من أول ثانية ومش محتاج سيناريو معقد.</div>
+    <div class="say-box"><b>افتح الـ Critical بيها:</b> جملة الأمان بتصحّي أي حد في الأوضة ومفيش بعدها نقاش تقني — "التول بيبعت الباسورد كامل plaintext في الإيميل، ودي مخالفة لأبسط ممارسات الأمان المتفق عليها عالمياً." أول "معاك حق" هتاخده هنا، وده بيكسّر الدفاعية قبل باقي البنود.</div>
+  </div>
+
+  <div class="trackable issue-card critical">
+    <div class="issue-header">
+      <div class="issue-num">2</div>
+      <div class="issue-title">تعديل اسم العميل من داخل الشات</div>
+      <span class="badge critical">Critical</span>
+    </div>
+    <div class="talking-points">
+      <div class="tp-label">نقاط المناقشة</div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>الأجنت قادر يغير اسم العميل وهو شايل محادثة معه — مفيش حماية أو تأكيد</span></div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>ده data integrity bug خطير — ممكن يخرب سجلات العملاء في قاعدة البيانات بالكامل</span></div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>مفيش مبرر وظيفي إن الأجنت يعدل الاسم من داخل الشات</span></div>
+    </div>
+    <div class="impact-box"><span class="impact-label">المطلوب فوراً:</span><span>تعطيل خيار التعديل من داخل المحادثة — لازم يكون read-only</span></div>
+    <div class="meta-note"><i class="ti ti-brand-whatsapp"></i><span><b>سؤال لازم يتسأل:</b> الاسم الظاهر ده هو WhatsApp Profile Name بتاع العميل نفسه (اللي ميتا مش بتسمح لأي بيزنس يعدله أصلاً) ولا حقل داخلي في الـ CRM بتاع Notchnco؟ الفرق بيحدد مين المسؤول عن الإصلاح</span></div>
+    <div class="why-line"><b>ليه Critical؟</b> Data Integrity — بيانات العملاء بتتبوّظ في الداتابيز دلوقتي بفعل عادي من أي أجنت. ده ضرر واقع مش سيناريو نظري.</div>
+    <div class="say-box"><b>قولها كده:</b> اسأل سؤال المصدر (Profile Name ولا حقل CRM؟) بصوت عالي قدامهم — السؤال ده لوحده بيبين إنك فاهم الفرق بين قيود ميتا ومشاكل التول، وهيخليهم ياخدوا باقي كلامك بجدية.</div>
+  </div>
+
+  <div class="trackable issue-card critical">
+    <div class="issue-header">
+      <div class="issue-num">3</div>
+      <div class="issue-title">Change Password بيرفض بـ Invalid Password وبعدين بيقبل نفس القيمة من غير تغيير</div>
+      <span class="badge critical">Critical</span>
+    </div>
+    <div class="talking-points">
+      <div class="tp-label">نقاط المناقشة</div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>أول محاولة لتغيير الباسورد بترفض برسالة "Invalid Password" من غير سبب واضح للمستخدم</span></div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>تجربة نفس الباسورد بالظبط تاني بعد كده بتتقبل عادي — سلوك غير متسق في الـ validation أو في حالة الفورم نفسها</span></div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>ده بيخلي المستخدم مش واثق إن الباسورد اتغير فعلاً ولا لأ</span></div>
+    </div>
+    <div class="impact-box"><span class="impact-label">المطلوب:</span><span>مراجعة منطق الـ validation والـ error handling في Change Password، والتأكد إن الرسالة اللي بتظهر معبرة عن الحالة الحقيقية</span></div>
+    <div class="why-line"><b>ليه Critical؟</b> سلوك غير متسق في أكتر حاجة حساسة (الباسورد) بيكسر ثقة المستخدم في السيستم كله — ومؤشر إن الـ validation في الباك إند مش متظبط، مش مجرد رسالة غلط.</div>
+  </div>
+
+  <div class="trackable issue-card critical">
+    <div class="issue-header">
+      <div class="issue-num">4</div>
+      <div class="issue-title">نتائج البحث مختلفة على نفس الرقم</div>
+      <span class="badge critical">Critical</span>
+    </div>
+    <div class="talking-points">
+      <div class="tp-label">نقاط المناقشة</div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>نفس رقم الموبايل في Monitoring Chats → مفيش نتيجة</span></div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>نفس الرقم في Conversations → بيجيب الشات عادي</span></div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>ده بيخلي عملية المونيتورينج غير موثوقة — السوبرفايزر مش قادر يتابع</span></div>
+    </div>
+    <div class="impact-box"><span class="impact-label">ملاحظة تقنية:</span><span>المفروض إن الـ search query واحد يرجع نفس النتيجة في كل الصفحات — في البيك-إند في endpoint مختلف لكل صفحة بيشتغل بشكل مختلف</span></div>
+    <div class="why-line"><b>ليه Critical؟</b> لو السيرش نفسه مش موثوق، المونيتورينج كله واقع — السوبرفايزر مش قادر يعمل شغله أصلاً.</div>
+    <div class="say-box"><b>تحضير الديمو:</b> قبل الميتينج افتح تابين — Conversations بالرقم وجايب نتيجة، وMonitoring Chats بنفس الرقم فاضي. لو شككوا، بدّل بينهم قدامهم في ثانيتين: "نفس الرقم بالظبط — هنا No data وهنا الشات موجود. كل صفحة بتضرب endpoint مختلف بمنطق مختلف."</div>
+    <div class="impact-box"><span class="impact-label">من نفس الشاشة (زوّدهم):</span><span>المونيتورينج بيعرض الشاتات اللايف بس — مفيش طريقة أرجع لمحادثة قفلت من ساعة عشان أراجع شكوى. والـ Empty State رسمة UFO مكتوب تحتها "No data available!" — مش عارف الرقم مش موجود ولا الفلتر غلط ولا في error.</span></div>
+  </div>
+
+  <div class="trackable issue-card critical">
+    <div class="issue-header">
+      <div class="issue-num">5</div>
+      <div class="issue-title">أرقام الأداء خاطئة تماماً</div>
+      <span class="badge critical">Critical</span>
+    </div>
+    <div class="talking-points">
+      <div class="tp-label">نقاط المناقشة</div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>Average Response Time يظهر 58473:11 — رقم مستحيل ومش منطقي</span></div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>الأرقام مش rounded وغير قابلة للقراءة</span></div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>الريبورتات دي بنعتمد عليها في تقييم الأجنتس — لو الأرقام غلط هتاخد قرارات غلط</span></div>
+    </div>
+    <div class="impact-box"><span class="impact-label">المطلوب:</span><span>مراجعة منطق حسابات الأداء من الجذور في الـ backend</span></div>
+    <div class="why-line"><b>ليه Critical؟</b> الريبورتات دي بتتاخد عليها قرارات تقييم للأجنتس — رقم غلط = قرار يظلم حد أو يكافئ غلط. الضرر إداري مباشر.</div>
+    <div class="say-box"><b>لو رموا اللوم على ميتا</b> (rate limits / throttling): اسأل بالتحديد — "ورّونا الـ rate-limit errors من جهة ميتا في اللوجز." لو مفيش errors، يبقى الـ bug في حسابات الباك إند عندهم.</div>
+  </div>
+
+  <div class="trackable issue-card critical">
+    <div class="issue-header">
+      <div class="issue-num">6</div>
+      <div class="issue-title">مفيش سجل محادثات في "Assigned to Me"</div>
+      <span class="badge critical">Critical</span>
+    </div>
+    <div class="talking-points">
+      <div class="tp-label">نقاط المناقشة</div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>الأجنت بيفتح الصفحة ومش بيلاقي محادثاته السابقة</span></div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>بيبدأ مع نفس العميل من الصفر من غير context</span></div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>ده بيأثر على جودة الخدمة وسرعة الاستجابة</span></div>
+    </div>
+    <div class="impact-box"><span class="impact-label">المطلوب:</span><span>عرض تاريخ المحادثات في صفحة "Assigned to Me" مع إمكانية الرجوع ليها</span></div>
+    <div class="why-line"><b>ليه Critical؟</b> الأجنت من غير context بيخلي العميل يعيد حكايته من الأول كل مرة — ضرر مباشر على جودة الخدمة وسرعة الرد، مش مجرد إزعاج للأجنت.</div>
+  </div>
+
+  <div class="trackable issue-card critical">
+    <div class="issue-header">
+      <div class="issue-num">7</div>
+      <div class="issue-title">غياب CSAT تماماً من التول</div>
+      <span class="badge critical">Critical</span>
+    </div>
+    <div class="talking-points">
+      <div class="tp-label">نقاط المناقشة</div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>CSAT هو KPI أساسي في أي contact center — مش option، ده ضرورة</span></div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>مش موجود في الداشبورد، مش في الريبورتات، ومش على مستوى المحادثة</span></div>
+      <div class="tp-item"><span class="tp-bullet">›</span><span>إزاي هنقيّم جودة الخدمة من غير CSAT؟</span></div>
+    </div>
+    <div class="impact-box"><span class="impact-label">السؤال المباشر:</span><span>هل CSAT موجود ومعطل؟ ولا مش مدعوم أصلاً في التول؟ وإيه الخطة؟</span></div>
+    <div class="meta-note"><i class="ti ti-brand-whatsapp"></i><span><b>تحفظ ميتا:</b> لو استبيان CSAT هيتبعت بعد قفل نافذة الـ 24 ساعة، محتاج Message Template معتمد من ميتا مسبقاً — ده بيأثر على أي Timeline يتقال في الاجتماع</span></div>
+    <div class="why-line"><b>ليه Critical؟</b> ده مش bug — ده غياب كامل للـ KPI الأساسي بتاع أي contact center. من غير CSAT مفيش قياس للخدمة أصلاً، وكل الريبورتات التانية ناقصة نص الصورة.</div>
+    <div class="say-box"><b>اقفل قسم الـ Critical بيها:</b> لأنها بتفتح على طول موضوع قيود ميتا (الـ Template والاعتماد) — انتقال طبيعي للقسم اللي بعده من غير ما تبان إنك بتنط بين المواضيع.</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background: #FAEEDA; border: 1px solid #FAC775;">
+      <i class="ti ti-arrow-up" style="font-size: 16px; color: #854F0B;" aria-hidden="true"></i>
+    </div>
+    <div class="section-title" style="color: #854F0B;">High Priority — يلزم الحل في أقرب وقت</div>
+    <div class="section-time">10 دقائق</div>
+  </div>
+
+  <div class="section-note"><b>ليه دول High مش Critical؟</b> لأن الشغل ماشي من غيرهم بس بكفاءة وحشة — تعطيل ومضايقات يومية، لكن مفيش بيانات بتتبوّظ ولا ثغرة أمان ولا أرقام بتتاخد عليها قرارات. لو حد سألك "ليه ده مش Critical؟" — دي الإجابة.</div>
+
+  <div class="high-grid">
+    <div class="trackable high-item">
+      <div class="high-item-num">H-1</div>
+      <div class="high-item-title">الداشبورد مش actionable</div>
+      <div class="high-item-note">كل الويدجيتس عرض فقط — مفيش Drill-down أو تفاصيل عند الضغط. الأجنتس الشغالين مش ظاهرين.</div>
+    </div>
+    <div class="trackable high-item">
+      <div class="high-item-num">H-2 / H-3</div>
+      <div class="high-item-title">إشعارات الشات مقيدة ومزعجة</div>
+      <div class="high-item-note">النوتيفيكيشن مش بيجي غير في "Assigned to Me" بس. وصوت الإشعار مش بيوقف لما تفتح الشات.</div>
+    </div>
+    <div class="trackable high-item">
+      <div class="high-item-num">H-5 / H-6</div>
+      <div class="high-item-title">صفحات مونيتورينج ساكنة وغير قابلة للقراءة</div>
+      <div class="high-item-note">Monitoring Agents البيانات مش بتتحدث. Activity Log مش فيه grouping أو filtering — مستحيل تعرف مين عمل إيه.</div>
+    </div>
+    <div class="trackable high-item">
+      <div class="high-item-num">H-7</div>
+      <div class="high-item-title">مفيش Drop-down لاختيار الأجنت</div>
+      <div class="high-item-note">الاسم لازم يتكتب صح بالكامل في صفحات المونيتورينج — مفيش قائمة اختيار.</div>
+    </div>
+    <div class="trackable high-item">
+      <div class="high-item-num">H-8</div>
+      <div class="high-item-title">مفيش SLA Alerts أو تنبيهات Queue</div>
+      <div class="high-item-note">السوبرفايزر مش بيعرف لو شات اتأخر أو في queue — لازم يدور عليهم يدوياً.</div>
+    </div>
+    <div class="trackable high-item">
+      <div class="high-item-num">H-9 / H-10</div>
+      <div class="high-item-title">ريبورتات فردية بس ومفيش مقارنة تاريخية</div>
+      <div class="high-item-note">مفيش تقارير على مستوى الفريق رغم إن فيه Teams Feature. والداشبورد بيعرض الأسبوع الحالي فقط.</div>
+    </div>
+    <div class="trackable high-item">
+      <div class="high-item-num">H-11</div>
+      <div class="high-item-title">أيقونة إظهار الباسورد (👁) مش ظاهرة بشكل ثابت</div>
+      <div class="high-item-note">في فورم Change Password، أيقونة إظهار/إخفاء الباسورد بتظهر في بعض الحقول وبتختفي في حقول تانية من غير سبب واضح — لازم تتوحد في كل الحقول.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background: var(--surface-1); border: 1px solid var(--border);">
+      <i class="ti ti-layout" style="font-size: 16px; color: var(--text-secondary);" aria-hidden="true"></i>
+    </div>
+    <div class="section-title">UX Observations — تجربة المستخدم</div>
+    <div class="section-time">5 دقائق</div>
+  </div>
+
+  <div class="ux-grid">
+    <div class="trackable ux-item">
+      <div class="high-item-title">تصميم غير متسق</div>
+      <div class="high-item-note">Spacing وألوان وtypography بتتغير من صفحة لصفحة — بيحسس إن التول مش polished.</div>
+    </div>
+    <div class="trackable ux-item">
+      <div class="high-item-title">جداول تحتاج horizontal scrolling</div>
+      <div class="high-item-note">بيانات أساسية زي Waiting Time مش ظاهرة من غير scroll — لازم تبقى visible on screen.</div>
+    </div>
+    <div class="trackable ux-item">
+      <div class="high-item-title">Empty States مش مفيدة</div>
+      <div class="high-item-note">"No data available!" بدون أي إرشاد — المستخدم مش عارف إيه المشكلة أو الخطوة الجاية.</div>
+    </div>
+    <div class="trackable ux-item">
+      <div class="high-item-title">مفيش Color-coding لحالة الأجنت</div>
+      <div class="high-item-note">Active / Break / Inactive نص plain — Color badges بتخلي المونيتورينج أسرع بكتير.</div>
+    </div>
+    <div class="trackable ux-item">
+      <div class="high-item-title">الصفحات مش بتتحدث تلقائياً</div>
+      <div class="high-item-note">السوبرفايزر مش قادر يثق في البيانات من غير ما يعمل refresh يدوي.</div>
+    </div>
+    <div class="trackable ux-item">
+      <div class="high-item-title">Navigation ومسميات مش واضحة</div>
+      <div class="high-item-note">الـ Sidebar فيه Administration وMonitoring وReports متداخلين — مش منطقي لمستخدم جديد.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="tech-box">
+    <div class="tech-title"><i class="ti ti-code" aria-hidden="true"></i> نقاط تقنية — احتجتها لو السؤال بقى تقني</div>
+    <div class="tp-item" style="margin-bottom: 6px;"><span class="tp-bullet" style="color: var(--text-accent);">›</span><span style="font-size: 12px; color: var(--text-primary);">الـ Frontend مبني بـ <strong>Angular</strong> lazy-loaded — يعني إضافة صفحات أو تعديل الـ navigation ممكن من غير ما تأثر على باقي التول</span></div>
+    <div class="tp-item" style="margin-bottom: 6px;"><span class="tp-bullet" style="color: var(--text-accent);">›</span><span style="font-size: 12px; color: var(--text-primary);">مستخدمين <strong>SignalR</strong> للـ Real-time — يعني التحديث التلقائي في صفحات المونيتورينج <strong>ممكن تقنياً وموجود في الـ Stack</strong> — مش مبرر إنه مش شغال</span></div>
+    <div class="tp-item" style="margin-bottom: 6px;"><span class="tp-bullet" style="color: var(--text-accent);">›</span><span style="font-size: 12px; color: var(--text-primary);">الـ Backend بـ <strong>ASP.NET Core Web API</strong> — مشكلة أرقام الأداء والـ search inconsistency من جهة الـ API، مش الـ Frontend</span></div>
+    <div class="tp-item"><span class="tp-bullet" style="color: var(--text-accent);">›</span><span style="font-size: 12px; color: var(--text-primary);">الـ UI بـ <strong>Bootstrap 5</strong> — تحسينات الـ UX زي Color-coding والـ badges وإصلاح الجداول straightforward ومش محتاجة جهد كبير</span></div>
+  </div>
+
+  <div class="tech-box">
+    <div class="tech-title"><i class="ti ti-microphone" aria-hidden="true"></i> النطق الصحيح للمصطلحات — راجعها قبل الميتينج</div>
+    <table class="pron-table">
+      <tr><th style="text-align:left; direction:ltr;">المصطلح</th><th>النطق بالعربي</th></tr>
+      <tr><td class="en">Angular</td><td class="ar"><b>أنْجيولَر</b> — الضغط على أول مقطع "آنج"</td></tr>
+      <tr><td class="en">lazy-loaded</td><td class="ar"><b>ليزي لودِد</b></td></tr>
+      <tr><td class="en">Bootstrap</td><td class="ar"><b>بوتْسْتراب</b> — مش "بوسطراب"</td></tr>
+      <tr><td class="en">Material Icons</td><td class="ar"><b>مَتيريَل أيكُنز</b></td></tr>
+      <tr><td class="en">SignalR</td><td class="ar"><b>سِجْنَل آر</b> — الـ R حرف لوحده "آر"، مش "سيجنالر" كلمة واحدة</td></tr>
+      <tr><td class="en">.NET Core</td><td class="ar"><b>دوت نِت كور</b></td></tr>
+      <tr><td class="en">ASP.NET Core Web API</td><td class="ar"><b>إيه إس بي دوت نِت كور — وِب — إيه بي آي</b></td></tr>
+      <tr><td class="en">Backend / Frontend</td><td class="ar"><b>باك إند / فرونت إند</b></td></tr>
+      <tr><td class="en">Real-time</td><td class="ar"><b>ريل تايم</b> — مش "ريال"</td></tr>
+      <tr><td class="en">endpoint</td><td class="ar"><b>إند بوينت</b></td></tr>
+      <tr><td class="en">Helvetica Neue</td><td class="ar"><b>هِلفيتيكا نويَه</b> — كلمة ألماني، مش "نيو"</td></tr>
+      <tr><td class="en">Roboto</td><td class="ar"><b>روبوتو</b> — الضغط على "بو": رو-<b>بو</b>-تو</td></tr>
+      <tr><td class="en">Cairo</td><td class="ar"><b>كايرو</b></td></tr>
+      <tr><td class="en">Xcally</td><td class="ar"><b>إكس كالي</b></td></tr>
+      <tr><td class="en">CSAT</td><td class="ar"><b>سي سات</b> (الشائع) — أو حرف حرف "سي إس إيه تي"</td></tr>
+    </table>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background: var(--bg-meta); border: 1px solid var(--border-meta);">
+      <i class="ti ti-brand-whatsapp" style="font-size: 16px; color: var(--text-meta);" aria-hidden="true"></i>
+    </div>
+    <div class="section-title" style="color: var(--text-meta);">قيود WhatsApp Business Platform — لازم تتحط في الاعتبار قبل ما نقفل المطلوبات</div>
+    <div class="section-time">5 دقائق</div>
+  </div>
+
+  <div class="trackable meta-box">
+    <div class="meta-box-title"><span>نافذة خدمة العملاء (24-Hour Window)</span><span class="tag">يخص بند: الأدفايزر يبدأ محادثة</span></div>
+    <div class="meta-box-body">أي رسالة حرة (free-form) من الأدفايزر مسموحة بس خلال 24 ساعة من آخر رسالة جاية من العميل. بعد ما النافذة تقفل، مينفعش تبدأ محادثة عادية — لازم <b>Message Template معتمد من ميتا مسبقاً</b>. يعني "الأدفايزر يبدأ محادثة مع أي عميل" مش قرار داخل التول بس، ده مقيد بسياسة ميتا نفسها.</div>
+  </div>
+
+  <div class="trackable meta-box">
+    <div class="meta-box-title"><span>اعتماد الـ Templates مش تحت سيطرة Notchnco</span><span class="tag">يخص بند: CSAT</span></div>
+    <div class="meta-box-body">أي Template جديد (زي استبيان CSAT خارج نافذة الـ 24 ساعة) لازم يتراجع ويتعتمد من ميتا الأول، وده ممكن ياخد من ساعات لحد يوم أو أكتر، وممكن يترفض ويتعاد تصميمه. لو Notchnco بيدولنا Timeline لحل CSAT، لازم نسأل: هل ده شامل وقت اعتماد ميتا ولا لأ؟</div>
+  </div>
+
+  <div class="trackable meta-box">
+    <div class="meta-box-title"><span>تصنيف الرسالة (Utility / Marketing / Authentication)</span><span class="tag">يخص بند: CSAT + أي إشعار مستقبلي</span></div>
+    <div class="meta-box-body">تصنيف الـ Template بيأثر في سرعة الاعتماد والتكلفة — استبيان CSAT المفروض يتصنف Utility (مرتبط بمحادثة خدمة حصلت فعلاً) عشان الاعتماد يبقى أسرع والتكلفة أقل. لو Notchnco مصنفينه Marketing هيبقى أبطأ وأغلى بلا داعي — يستاهل يتسأل بالتحديد.</div>
+  </div>
+
+  <div class="trackable meta-box">
+    <div class="meta-box-title"><span>الـ Opt-in شرط أساسي</span><span class="tag">يخص بند: الأدفايزر يبدأ محادثة</span></div>
+    <div class="meta-box-body">ميتا مش بتسمح بمراسلة أي رقم عميل من غير موافقة مسبقة منه على استقبال رسائل من الشركة. يعني الميزة المطلوبة لازم تتبني على قائمة عملاء Opted-in فعلاً، مش أي رقم موجود في النظام.</div>
+  </div>
+
+  <div class="trackable meta-box">
+    <div class="meta-box-title"><span>حدود الإرسال اليومية (Rate Limits) وQuality Rating</span><span class="tag">يخص بند: أرقام الأداء</span></div>
+    <div class="meta-box-body">عدد الرسائل اللي رقم الواتساب بتاعنا يقدر يبعتها يومياً محدود حسب تقييم الجودة (Quality Rating) — بيبدأ من حد أقل وبيزيد تدريجياً. لو في throttling من ميتا نفسها بسبب الـ Rating، ده ممكن يكون جزء من تفسير أرقام الأداء الغريبة، مش بالضرورة bug 100% في الباك إند. يستاهل Notchnco يوضح هل شافوا أي rate-limit errors من جهة ميتا.</div>
+  </div>
+
+  <div class="trackable meta-box">
+    <div class="meta-box-title"><span>اسم العميل مصدره الأصلي WhatsApp نفسه</span><span class="tag">يخص بند: تعديل اسم العميل</span></div>
+    <div class="meta-box-body">الاسم الظاهر للأجنت عادةً هو Profile Name بتاع العميل جوه الواتساب بتاعه، مش حقل بيتحكم فيه Notchnco أو NOS. ميتا مش بتسمح لأي بيزنس يغيره من عندها، والعميل نفسه لو غيّره من تليفونه هيتغير عندنا تلقائياً. المهم نتأكد: الحقل اللي الأجنت بيقدر يعدله في التول ده هو نفسه ولا نسخة داخلية في CRM Notchnco؟</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background: var(--bg-success); border: 1px solid var(--border-success);">
+      <i class="ti ti-checklist" style="font-size: 16px; color: var(--text-success);" aria-hidden="true"></i>
+    </div>
+    <div class="section-title">المطلوب من Notchnco — قبل ما نقفل الاجتماع</div>
+    <div class="section-time">5 دقائق</div>
+  </div>
+
+  <div class="trackable action-item">
+    <div class="action-num">1</div>
+    <div class="action-text"><strong>Timeline واضح للـ Critical Issues الـ7</strong> — نبدأ بتعطيل تعديل اسم العميل من جوه الشات، ومراجعة آلية Forgot Password فوراً</div>
+  </div>
+  <div class="trackable action-item">
+    <div class="action-num">2</div>
+    <div class="action-text"><strong>توضيح CSAT</strong> — هل موجود ومعطل؟ ولا مش مدعوم؟ وإيه الخطة والتايملاين لتوفيره (شامل وقت اعتماد الـ Template من ميتا لو محتاج)؟</div>
+  </div>
+  <div class="trackable action-item">
+    <div class="action-num">3</div>
+    <div class="action-text"><strong>تفاصيل الـ API</strong> الخاص باسترجاع الوحدات + تفاصيل إنتيجريشن Xcally اللي من وقت</div>
+  </div>
+  <div class="trackable action-item">
+    <div class="action-num">4</div>
+    <div class="action-text"><strong>خطة للـ High Priority</strong> بعد الـ Critical — حتى لو تايملاين تقريبي</div>
+  </div>
+  <div class="trackable action-item">
+    <div class="action-num">5</div>
+    <div class="action-text"><strong>توضيح نقاط ميتا الـ6</strong> أعلاه — خصوصاً مصدر اسم العميل، وتصنيف Template الـ CSAT، وهل في throttling من ميتا مؤثر على الأداء</div>
+  </div>
+  <div class="trackable action-item">
+    <div class="action-num">6</div>
+    <div class="action-text"><strong>جلسة Demo</strong> لو في حاجات محتاجين نتكلم فيها on screen — نرتبلها وقت</div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+(function () {
+  const STORAGE_KEY = 'notchnco-agenda-2026-07-18-notes';
+  let state = {};
+  let saveTimer = null;
+  const globalStatusEl = document.getElementById('globalSaveState');
+  const manualSaveBtn = document.getElementById('manualSaveBtn');
+  const storageAvailable = typeof window.storage !== 'undefined';
+
+  function setStatus(text) {
+    if (globalStatusEl) globalStatusEl.textContent = text;
+  }
+
+  function buildVerdictRow(id) {
+    const row = document.createElement('div');
+    row.className = 'verdict-row';
+    row.innerHTML =
+      '<span class="verdict-label">الحالة:</span>' +
+      '<button type="button" class="verdict-btn correct">✓ صح</button>' +
+      '<button type="button" class="verdict-btn wrong">✗ غلط</button>';
+    return row;
+  }
+
+  function buildNoteBlock() {
+    const wrap = document.createElement('div');
+    wrap.className = 'note-block';
+    const textarea = document.createElement('textarea');
+    textarea.className = 'note-input';
+    textarea.setAttribute('data-role', 'note');
+    textarea.placeholder = 'اكتب ملاحظتك أو تعليقك هنا...';
+    wrap.appendChild(textarea);
+    return wrap;
+  }
+
+  const items = Array.prototype.slice.call(document.querySelectorAll('.trackable'));
+
+  items.forEach(function (el, i) {
+    const id = 'item-' + i;
+    el.dataset.id = id;
+    el.insertBefore(buildVerdictRow(id), el.firstChild);
+    el.appendChild(buildNoteBlock());
+  });
+
+  function applyStateToDOM() {
+    items.forEach(function (el) {
+      const id = el.dataset.id;
+      const data = state[id];
+      if (!data) return;
+      const noteEl = el.querySelector('[data-role="note"]');
+      if (noteEl && data.note) noteEl.value = data.note;
+      if (data.verdict) {
+        const btn = el.querySelector('.verdict-btn.' + data.verdict);
+        if (btn) btn.classList.add('active');
+      }
+    });
+  }
+
+  function wireEvents() {
+    items.forEach(function (el) {
+      const id = el.dataset.id;
+      if (!state[id]) state[id] = { note: '', verdict: null };
+
+      const noteEl = el.querySelector('[data-role="note"]');
+      if (noteEl) {
+        noteEl.addEventListener('input', function () {
+          state[id].note = noteEl.value;
+          queueSave();
+        });
+      }
+
+      const correctBtn = el.querySelector('.verdict-btn.correct');
+      const wrongBtn = el.querySelector('.verdict-btn.wrong');
+
+      function toggle(btn, other, kind) {
+        if (btn.classList.contains('active')) {
+          btn.classList.remove('active');
+          state[id].verdict = null;
+        } else {
+          btn.classList.add('active');
+          other.classList.remove('active');
+          state[id].verdict = kind;
+        }
+        queueSave();
+      }
+
+      if (correctBtn && wrongBtn) {
+        correctBtn.addEventListener('click', function () { toggle(correctBtn, wrongBtn, 'correct'); });
+        wrongBtn.addEventListener('click', function () { toggle(wrongBtn, correctBtn, 'wrong'); });
+      }
+    });
+  }
+
+  async function loadState() {
+    if (!storageAvailable) {
+      setStatus('التخزين مش متاح دلوقتي — ملاحظاتك هتفضل بس لحد ما تقفل الصفحة');
+      wireEvents();
+      return;
+    }
+    setStatus('بيتحمل الملاحظات المحفوظة...');
+    try {
+      const result = await window.storage.get(STORAGE_KEY, false);
+      if (result && result.value) {
+        state = JSON.parse(result.value);
+      }
+      setStatus('تم تحميل آخر نسخة محفوظة');
+    } catch (err) {
+      state = {};
+      setStatus('مفيش نسخة محفوظة قبل كده — هتتحفظ أول ما تكتب حاجة');
+    }
+    wireEvents();
+    applyStateToDOM();
+  }
+
+  async function saveState() {
+    if (!storageAvailable) {
+      setStatus('التخزين مش متاح — الملاحظات هتفضل بس لحد ما تقفل الصفحة');
+      return;
+    }
+    try {
+      await window.storage.set(STORAGE_KEY, JSON.stringify(state), false);
+      const now = new Date();
+      setStatus('تم الحفظ الساعة ' + now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }));
+    } catch (err) {
+      setStatus('حصلت مشكلة في الحفظ — جرب تاني');
+    }
+  }
+
+  function queueSave() {
+    setStatus('بيتحفظ...');
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveState, 500);
+  }
+
+  function getLabel(el) {
+    let titleEl = el.querySelector('.issue-title') || el.querySelector('.high-item-title');
+    if (!titleEl) {
+      const metaTitle = el.querySelector('.meta-box-title');
+      if (metaTitle) titleEl = metaTitle.querySelector('span:first-child');
+    }
+    if (!titleEl) titleEl = el.querySelector('.action-text');
+    return titleEl ? titleEl.textContent.trim() : el.dataset.id;
+  }
+
+  function verdictLabel(v) {
+    if (v === 'correct') return 'صح ✓';
+    if (v === 'wrong') return 'غلط ✗';
+    return '— (لسه مش محدد)';
+  }
+
+  function buildExportText() {
+    const now = new Date();
+    const stamp = now.toLocaleDateString('ar-EG') + ' — ' + now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+    let lines = [];
+    lines.push('أجندة اجتماع Notchnco WhatsApp Tool — ملاحظات ونتائج المتابعة');
+    lines.push('تم التصدير: ' + stamp);
+    lines.push('='.repeat(50));
+    lines.push('');
+
+    items.forEach(function (el, i) {
+      const id = el.dataset.id;
+      const data = state[id] || { note: '', verdict: null };
+      lines.push((i + 1) + '. ' + getLabel(el));
+      lines.push('   الحالة: ' + verdictLabel(data.verdict));
+      lines.push('   ملاحظة: ' + (data.note && data.note.trim() ? data.note.trim() : 'لا يوجد'));
+      lines.push('');
+    });
+
+    return lines.join('\n');
+  }
+
+  async function exportNotes() {
+    await saveState();
+    const text = buildExportText();
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const dateStr = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = 'notchnco-agenda-notes-' + dateStr + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  const exportBtn = document.getElementById('exportBtn');
+  if (exportBtn) exportBtn.addEventListener('click', exportNotes);
+
+  if (manualSaveBtn) manualSaveBtn.addEventListener('click', saveState);
+
+  loadState();
+})();
+</script>
+</body>
+</html>
